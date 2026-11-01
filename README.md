@@ -1,5 +1,10 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/readme/logo-light.svg">
+  <img src="media/readme/logo.svg" alt="SMCstylus" width="72">
+</picture>
+
 # JS Bundler
 
 **A Magento 2 performance module that bundles the RequireJS modules each page type really loads into one file per theme, locale and page type, built in PHP, protected by SRI and with a safe fallback to the normal scripts. A Node-free replacement for MageSuite Magepack.**
@@ -10,6 +15,12 @@
 ![i18n](https://img.shields.io/badge/i18n-en%20·%20fr%20·%20ro-0a7bbb)
 
 [What it does](#what-it-does) · [Requirements](#requirements) · [Install](#install) · [Features](#features) · [Configuration](#configuration)
+
+<br>
+
+<a href="media/readme/status.png"><img src="media/readme/status.png" alt="The Status page: for each theme and locale, every page type with its state, size, estimated gzip size, module count and build and collect dates, plus the Collect, Build and Clear bundles buttons" width="900"></a>
+
+<sub>The Status page: current bundles per theme, locale and page type (demo store).</sub>
 
 </div>
 
@@ -26,6 +37,16 @@ A Magento page loads hundreds of small scripts. Bundling them cuts the requests,
 | 🔐 **SRI** | Bundle hashes go to Magento's SRI store; preload links on payment pages carry `integrity`. |
 | 🔎 **Lists from real pages** | A collector visits one example page of each type and records the modules it really loads; export the list on staging, import it on production. |
 | 🧰 **No Node, no `exec`** | Builds in PHP inside Magento, writes only below `pub/static/.../smcjsbundler/` and in the database. |
+
+### The admin screens
+
+<a href="media/readme/collect.png"><img src="media/readme/collect.png" alt="The Collect page: choose a store view, list the pages to visit or let the module propose them, then collect" width="900"></a>
+
+<sub>The Collect page: one example page per type, visited in a popup.</sub>
+
+<a href="media/readme/help.png"><img src="media/readme/help.png" alt="The Help page: a guide for shop owners with a table of contents, the version badge and Configure and About buttons" width="900"></a>
+
+<sub>The Help page: the guide for shop owners, inside the admin.</sub>
 
 ## Requirements
 
@@ -89,6 +110,10 @@ Keep MageSuite Magepack installed and enabled during the switch; only turn its s
 Leave **Checkout** off unless you test it: with it off, JS Bundler emits nothing on the checkout and on every payment (SRI) page.
 
 ## Configuration
+
+<a href="media/readme/settings.png"><img src="media/readme/settings.png" alt="The module settings under Stores, Configuration, SMCstylus, JS Bundler: enabled, page types, bundle options and collecting lists" width="900"></a>
+
+<sub>The settings: Stores > Configuration > SMCstylus > JS Bundler.</sub>
 
 **Stores → Configuration → SMCstylus → JS Bundler**
 

@@ -2,7 +2,7 @@
     "name": "smcstylus/module-js-bundler",
     "description": "SMCstylus JS Bundler (Magento 2) – bundles the RequireJS modules each page type really loads into one file per theme, locale and page type; replaces MageSuite Magepack without Node.",
     "type": "magento2-module",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "MIT",
     "require": {
         "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0",
