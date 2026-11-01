@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_JsBundler – System Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-js-bundler
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="smc_jsbundler" translate="label" sortOrder="300" showInDefault="1">
+            <label>JS Bundler</label>
+            <tab>smcstylus</tab>
+            <resource>SMCstylus_JsBundler::settings</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Off: the storefront loads every script as before, the screens stay available.</comment>
+                </field>
+            </group>
+            <group id="types" translate="label comment" sortOrder="20" showInDefault="1">
+                <label>Page Types</label>
+                <comment>The page types that get a bundle.</comment>
+                <field id="cms" translate="label" type="select" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>CMS Pages</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="category" translate="label" type="select" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Category Pages</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="product" translate="label" type="select" sortOrder="30" showInDefault="1" canRestore="1">
+                    <label>Product Pages</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="cart" translate="label" type="select" sortOrder="40" showInDefault="1" canRestore="1">
+                    <label>Cart</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="checkout" translate="label comment" type="select" sortOrder="50" showInDefault="1" canRestore="1">
+                    <label>Checkout</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Off by default: the checkout is the page where a mistake costs orders.</comment>
+                </field>
+            </group>
+            <group id="bundle" translate="label" sortOrder="30" showInDefault="1">
+                <label>Bundles</label>
+                <field id="common_threshold" translate="label comment" type="text" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Common Bundle Threshold</label>
+                    <validate>required-entry validate-digits</validate>
+                    <comment>A module goes into the common bundle when at least this many page types load it. 0: all enabled page types except checkout.</comment>
+                </field>
+                <field id="minify" translate="label comment" type="select" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Minify Bundles</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Only whitespace and comments are removed.</comment>
+                </field>
+                <field id="preload" translate="label comment" type="select" sortOrder="30" showInDefault="1" canRestore="1">
+                    <label>Preload Bundles</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>No (default): the bundles of the page are hinted with low-priority prefetch. Yes: high-priority preload, which competes with the page styles.</comment>
+                </field>
+                <field id="prefetch" translate="label" type="select" sortOrder="40" showInDefault="1" canRestore="1">
+                    <label>Prefetch Bundles of Other Page Types</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="collect" translate="label comment" sortOrder="40" showInDefault="1">
+                <label>Collecting</label>
+                <field id="urls" translate="label comment" type="textarea" sortOrder="10" showInDefault="1">
+                    <label>Collect URLs</label>
+                    <comment>JSON: one example URL per page type, for example {"cms":"/","product":"/some-product.html"}.</comment>
+                </field>
+                <field id="include" translate="label comment" type="textarea" sortOrder="20" showInDefault="1">
+                    <label>Always Include Modules</label>
+                    <comment>One module name per line.</comment>
+                </field>
+                <field id="exclude" translate="label comment" type="textarea" sortOrder="30" showInDefault="1">
+                    <label>Never Bundle Modules</label>
+                    <comment>One module name per line.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

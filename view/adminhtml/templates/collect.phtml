@@ -1,0 +1,40 @@
+<?php
+/**
+ * SMCstylus_JsBundler – Collect module lists page.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-js-bundler
+ */
+/** @var \SMCstylus\JsBundler\Block\Adminhtml\Collect\Index $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<div id="smcjsb-collect" class="admin__scope-old">
+    <p><?= $escaper->escapeHtml(__('A popup visits one example page of each type on the storefront; the JavaScript modules each page really loads are validated and stored as the list for the theme. Run it on the staging store, so no real order data or live analytics are touched. The guest cart created for the run is deleted at the end.')) ?></p>
+    <div class="admin__field">
+        <label class="admin__field-label" for="smcjsb-store"><span><?= $escaper->escapeHtml(__('Store view')) ?></span></label>
+        <div class="admin__field-control">
+            <select id="smcjsb-store" class="admin__control-select">
+                <?php foreach ($block->stores() as $store): ?>
+                    <option value="<?= (int)$store['id'] ?>"<?= $store['deployed'] ? '' : ' disabled' ?>><?= $escaper->escapeHtml($store['label'] . ' - ' . $store['theme'] . ' ' . $store['locale']) ?></option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+    </div>
+    <div class="admin__field">
+        <label class="admin__field-label" for="smcjsb-urls"><span><?= $escaper->escapeHtml(__('Pages to visit')) ?></span></label>
+        <div class="admin__field-control">
+            <textarea id="smcjsb-urls" class="admin__control-textarea" rows="9" spellcheck="false"></textarea>
+            <div class="admin__field-note"><?= $escaper->escapeHtml(__('One page per line: type (cms, category, product, cart, checkout), a space, the full address. Leave empty to use the proposed pages.')) ?></div>
+        </div>
+    </div>
+    <div class="actions">
+        <button type="button" class="action-default" id="smcjsb-propose"><?= $escaper->escapeHtml(__('Propose pages')) ?></button>
+        <button type="button" class="action-primary" id="smcjsb-run"><?= $escaper->escapeHtml(__('Collect')) ?></button>
+    </div>
+    <ul id="smcjsb-log" aria-live="polite"></ul>
+</div>
+<script type="text/x-magento-init">
+{"#smcjsb-collect": {"SMCstylus_JsBundler/js/collect": <?= /* @noEscape */ json_encode($block->jsConfig(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>}}
+</script>

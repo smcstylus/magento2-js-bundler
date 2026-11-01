@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_JsBundler – Database Schema.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-js-bundler
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="smcstylus_jsbundler_list" resource="default" engine="innodb" comment="SMCstylus JS Bundler - Collected module lists">
+        <column xsi:type="int" name="list_id" unsigned="true" nullable="false" identity="true" comment="List ID"/>
+        <column xsi:type="varchar" name="theme" length="128" nullable="false" comment="Theme path, e.g. Vendor/theme"/>
+        <column xsi:type="varchar" name="page_type" length="32" nullable="false" comment="Page type"/>
+        <column xsi:type="mediumtext" name="modules" nullable="false" comment="JSON {module name: relative path}"/>
+        <column xsi:type="varchar" name="source" length="16" nullable="false" comment="collected, imported or manual"/>
+        <column xsi:type="datetime" name="collected_at" nullable="false" comment="Collected (UTC)"/>
+        <column xsi:type="varchar" name="collected_by" length="64" nullable="true" comment="Admin user name"/>
+        <column xsi:type="mediumtext" name="roots" nullable="true" comment="JSON list of root modules seen in x-magento-init and data-mage-init"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="list_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="SMCSTYLUS_JSBUNDLER_LIST_THEME_PAGE_TYPE">
+            <column name="theme"/>
+            <column name="page_type"/>
+        </constraint>
+    </table>
+    <table name="smcstylus_jsbundler_build" resource="default" engine="innodb" comment="SMCstylus JS Bundler - Built bundles">
+        <column xsi:type="int" name="build_id" unsigned="true" nullable="false" identity="true" comment="Build ID"/>
+        <column xsi:type="varchar" name="theme" length="128" nullable="false" comment="Theme path"/>
+        <column xsi:type="varchar" name="locale" length="16" nullable="false" comment="Locale"/>
+        <column xsi:type="varchar" name="page_type" length="32" nullable="false" comment="Page type or common"/>
+        <column xsi:type="varchar" name="file" length="255" nullable="false" comment="Bundle file, relative to the static root"/>
+        <column xsi:type="int" name="size" unsigned="true" nullable="false" default="0" comment="Size in bytes"/>
+        <column xsi:type="char" name="sha256" length="64" nullable="false" comment="SHA-256 of the file"/>
+        <column xsi:type="int" name="module_count" unsigned="true" nullable="false" default="0" comment="Modules in the bundle"/>
+        <column xsi:type="varchar" name="deploy_version" length="32" nullable="false" comment="Static content version at build time"/>
+        <column xsi:type="datetime" name="built_at" nullable="false" comment="Built (UTC)"/>
+        <column xsi:type="mediumtext" name="skipped" nullable="true" comment="JSON of modules left out and why"/>
+        <column xsi:type="varchar" name="config_file" length="255" nullable="false" default="" comment="requirejs-config file of the bundle, relative to the static root"/>
+        <column xsi:type="mediumtext" name="previous_files" nullable="true" comment="JSON list of the previous build generation's files, kept for cached pages"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="build_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="SMCSTYLUS_JSBUNDLER_BUILD_THEME_LOCALE_PAGE_TYPE">
+            <column name="theme"/>
+            <column name="locale"/>
+            <column name="page_type"/>
+        </constraint>
+    </table>
+</schema>

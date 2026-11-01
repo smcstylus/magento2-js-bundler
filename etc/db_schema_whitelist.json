@@ -1,0 +1,39 @@
+{
+    "smcstylus_jsbundler_list": {
+        "column": {
+            "list_id": true,
+            "theme": true,
+            "page_type": true,
+            "modules": true,
+            "source": true,
+            "collected_at": true,
+            "collected_by": true,
+            "roots": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_JSBUNDLER_LIST_THEME_PAGE_TYPE": true
+        }
+    },
+    "smcstylus_jsbundler_build": {
+        "column": {
+            "build_id": true,
+            "theme": true,
+            "locale": true,
+            "page_type": true,
+            "file": true,
+            "size": true,
+            "sha256": true,
+            "module_count": true,
+            "deploy_version": true,
+            "built_at": true,
+            "skipped": true,
+            "config_file": true,
+            "previous_files": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_JSBUNDLER_BUILD_THEME_LOCALE_PAGE_TYPE": true
+        }
+    }
+}

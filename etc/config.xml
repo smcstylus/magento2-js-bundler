@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_JsBundler – Default Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-js-bundler
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <dev>
+            <js>
+                <!-- Bundles are written as bundle-<type>.<hash>.js only: keep the RequireJS min resolver from asking for .min.js -->
+                <minify_exclude>
+                    <smcjsbundler>/smcjsbundler/</smcjsbundler>
+                </minify_exclude>
+            </js>
+        </dev>
+        <smc_jsbundler>
+            <general>
+                <enabled>0</enabled>
+            </general>
+            <types>
+                <cms>1</cms>
+                <category>1</category>
+                <product>1</product>
+                <cart>1</cart>
+                <checkout>0</checkout>
+            </types>
+            <bundle>
+                <common_threshold>0</common_threshold>
+                <minify>0</minify>
+                <preload>0</preload>
+                <prefetch>1</prefetch>
+            </bundle>
+            <collect>
+                <urls></urls>
+                <include></include>
+                <exclude></exclude>
+            </collect>
+        </smc_jsbundler>
+    </default>
+</config>

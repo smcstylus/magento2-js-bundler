@@ -1,0 +1,139 @@
+"%1 UTC, %2 s","%1 UTC, %2 s"
+About,Despre
+About Page,Pagina Despre
+Always Include Modules,Module incluse mereu
+A module goes into the common bundle when at least this many page types load it. 0: all enabled page types except checkout.,"Un modul intră în pachetul comun când îl încarcă cel puțin atâtea tipuri de pagină. 0: toate tipurile de pagină activate, în afară de checkout."
+"A popup visits one example page of each type on the storefront; the JavaScript modules each page really loads are validated and stored as the list for the theme. Run it on the staging store, so no real order data or live analytics are touched. The guest cart created for the run is deleted at the end.","O fereastră pop-up vizitează o pagină exemplu din fiecare tip pe magazin; modulele JavaScript pe care fiecare pagină le încarcă efectiv sunt validate și salvate ca listă a temei. Rulați-o pe magazinul de test, ca să nu fie atinse comenzi reale sau statistici reale. Coșul de oaspete creat pentru rulare este șters la final."
+Build Bundles,Construiește pachetele
+Build,Construiește
+Built (UTC),Construit (UTC)
+Bundles,Pachete
+"Bundles the RequireJS modules each page type really loads into one file per theme, locale and page type.","Grupează modulele RequireJS pe care fiecare tip de pagină le încarcă efectiv într-un fișier pe temă, limbă și tip de pagină."
+Bundling is off (Stores > Configuration > SMCstylus > JS Bundler).,Gruparea este oprită (Magazine > Configurare > SMCstylus > JS Bundler).
+Bundling is on.,Gruparea este pornită.
+Cart,Coș
+Category Pages,Pagini de categorie
+Checkout,Checkout
+Choose a deployed theme.,Alegeți o temă desfășurată.
+Choose a theme that has module lists.,Alegeți o temă care are liste de module.
+Clear bundles,Șterge pachetele
+CMS Pages,Pagini CMS
+Collect and Import Module Lists,Colectează și importă listele de module
+Collected (UTC),Colectat (UTC)
+Collecting...,Se colectează...
+Collecting,Colectare
+Collect Module Lists,Colectează listele de module
+Collect URLs,Adrese de colectat
+Collect,Colectează
+Common Bundle Threshold,Pragul pachetului comun
+Current,Actual
+Done.,Gata.
+Empty,Gol
+Enabled,Activat
+"Everything runs in PHP inside Magento, and the storefront falls back to the normal scripts when a bundle is missing.","Totul rulează în PHP în interiorul Magento, iar magazinul revine la scripturile obișnuite când lipsește un pachet."
+Export list,Exportă lista
+Fewer requests,Mai puține cereri
+General,General
+Gzip (est.),Gzip (est.)
+Import list,Importă lista
+Invalid admin origin.,Origine de administrare invalidă.
+Invalid collect token.,Jeton de colectare invalid.
+Invalid form key. Reload the page.,Cheie de formular invalidă. Reîncărcați pagina.
+Invalid list for page type %1.,Listă invalidă pentru tipul de pagină %1.
+Invalid module list.,Listă de module invalidă.
+Invalid theme or page type.,Temă sau tip de pagină invalid.
+JS Bundler,JS Bundler
+"JSON: one example URL per page type, for example {""cms"":""/"",""product"":""/some-product.html""}.","JSON: o adresă exemplu pentru fiecare tip de pagină, de exemplu {""cms"":""/"",""product"":""/un-produs.html""}."
+Last build,Ultima construire
+"List file (JSON, max 1 MB)","Fișier de listă (JSON, max. 1 MB)"
+Minify Bundles,Minifică pachetele
+Missing,Lipsă
+Modules in the list whose file no longer exists:,Module din listă al căror fișier nu mai există:
+Modules used by the collected pages that are in no bundle:,Module folosite de paginile colectate care nu sunt în niciun pachet:
+Modules,Module
+Never Bundle Modules,Module niciodată grupate
+No admin session.,Nicio sesiune de administrare.
+No answer from the page in time.,Pagina nu a răspuns la timp.
+No file was uploaded.,Niciun fișier nu a fost încărcat.
+No module list yet. Run Collect first.,Nicio listă de module încă. Rulați mai întâi colectarea.
+"No Node, no extra services","Fără Node, fără servicii suplimentare"
+Not a JS Bundler list file.,Nu este un fișier de listă JS Bundler.
+Not a store address of this installation.,Nu este o adresă de magazin a acestei instalări.
+No URL to visit.,Nicio adresă de vizitat.
+Off by default: the checkout is the page where a mistake costs orders.,Oprit implicit: checkout-ul este pagina unde o greșeală costă comenzi.
+"Off: the storefront loads every script as before, the screens stay available.","Oprit: magazinul încarcă fiecare script ca înainte, ecranele rămân disponibile."
+One file per page type,Un fișier pentru fiecare tip de pagină
+One module name per line.,Un nume de modul pe linie.
+"One page per line: type (cms, category, product, cart, checkout), a space, the full address. Leave empty to use the proposed pages.","O pagină pe linie: tipul (cms, category, product, cart, checkout), un spațiu, adresa completă. Lăsați gol pentru a folosi paginile propuse."
+Only whitespace and comments are removed.,Sunt eliminate doar spațiile și comentariile.
+Pages to visit,Pagini de vizitat
+Page Types,Tipuri de pagină
+Page type,Tip de pagină
+Prefetch Bundles of Other Page Types,Preîncarcă pachetele altor tipuri de pagină
+Preload Bundles,Preîncarcă pachetele
+Product Pages,Pagini de produs
+Propose pages,Propune pagini
+Rejected in %1: %2 (%3),Respins în %1: %2 (%3)
+Remove all bundle files? Pages load without bundles until the next build.,Ștergeți toate fișierele de pachet? Paginile se încarcă fără pachete până la următoarea construire.
+Replace the lists of %1 with the ones in this file?,Înlocuiți listele temei %1 cu cele din acest fișier?
+Settings,Setări
+Size,Dimensiune
+Skipped,Omis
+SMCstylus JS Bundler - About,SMCstylus JS Bundler - Despre
+SMCstylus JS Bundler - Collect module lists,SMCstylus JS Bundler - Colectarea listelor de module
+SMCstylus JS Bundler - Status,SMCstylus JS Bundler - Stare
+SMCstylus Modules,Module SMCstylus
+Stale,Depășit
+State,Stare
+Status,Stare
+Store view,Vizualizare magazin
+The build failed: %1,Construirea a eșuat: %1
+The bundles were built.,Pachetele au fost construite.
+The bundles were removed. Pages load without bundles until the next build.,Pachetele au fost șterse. Paginile se încarcă fără pachete până la următoarea construire.
+The cart step saw no cart; its list was not saved.,Pasul coșului nu a văzut niciun coș; lista lui nu a fost salvată.
+The file is larger than 1 MB.,Fișierul depășește 1 MB.
+The file is not valid JSON.,Fișierul nu este JSON valid.
+The import failed.,Importul a eșuat.
+The lists were imported.,Listele au fost importate.
+Theme %1 has no deployed static content.,Tema %1 nu are conținut static desfășurat.
+Theme,Temă
+The page is not of the expected type.,Pagina nu este de tipul așteptat.
+The page types that get a bundle.,Tipurile de pagină care primesc un pachet.
+"The popup is logged in as a customer, so no product was added to the cart.","Fereastra este autentificată ca client, deci niciun produs nu a fost adăugat în coș."
+The popup was blocked. Allow popups for this page and try again.,Fereastra a fost blocată. Permiteți ferestrele pop-up pentru această pagină și încercați din nou.
+The popup was closed before the run ended.,Fereastra a fost închisă înainte de sfârșitul rulării.
+"The storefront fetches a few bundles instead of hundreds of small scripts, with preload and prefetch hints.","Magazinul încarcă câteva pachete în loc de sute de scripturi mici, cu indicii de preîncărcare."
+This store view has no deployed static content for its theme and locale.,Această vizualizare de magazin nu are conținut static desfășurat pentru tema și limba ei.
+Unknown list source.,Sursă de listă necunoscută.
+View Status,Vizualizare stare
+What it does,Ce face
+with errors:,cu erori:
+without errors.,fără erori.
+"No (default): the bundles of the page are hinted with low-priority prefetch. Yes: high-priority preload, which competes with the page styles.","Nu (implicit): pachetele paginii sunt semnalate prin prefetch cu prioritate mică. Da: preload cu prioritate mare, care concurează cu stilurile paginii."
+SMCstylus JS Bundler - Help,SMCstylus JS Bundler - Ajutor
+Help Page,Pagină de ajutor
+Help,Ajutor
+What this module does,Ce face acest modul
+"Your shop loads many small script files, and every visitor's browser has to fetch them one by one. JS Bundler packs the scripts each kind of page really needs (home, category, product, cart) into a few bigger files, so pages open with far fewer requests.","Magazinul tău încarcă multe fișiere script mici, iar browserul fiecărui vizitator trebuie să le aducă unul câte unul. JS Bundler grupează scripturile de care are nevoie cu adevărat fiecare tip de pagină (acasă, categorie, produs, coș) în câteva fișiere mai mari, astfel încât paginile se deschid cu mult mai puține cereri."
+"It runs inside Magento, needs nothing else installed, and replaces the Magepack module. If a bundle is ever missing or damaged, the page simply loads the normal scripts: nothing breaks, it is only slower.","Funcționează în interiorul Magento, nu are nevoie de nimic altceva și înlocuiește modulul Magepack. Dacă un pachet lipsește sau este deteriorat, pagina încarcă pur și simplu scripturile obișnuite: nu se strică nimic, doar e mai lent."
+Collecting the module lists,Colectarea listelor de module
+"To know which scripts a page needs, the module has to look at real pages once. Open **Collect Module Lists**: a popup visits one example page of each type, like a visitor would, and writes down the scripts it used. On a product page it also adds a product to a temporary guest cart, to see the cart scripts.","Pentru a ști ce scripturi are nevoie o pagină, modulul trebuie să privească o dată pagini reale. Deschide **Collect Module Lists**: o fereastră popup vizitează o pagină exemplu din fiecare tip, ca un vizitator, și notează scripturile folosite. Pe o pagină de produs adaugă și un produs într-un coș temporar de vizitator, ca să vadă scripturile coșului."
+"**On the staging shop:** the safest place. No real customers, no real statistics are involved. This is the normal way.",**Pe magazinul de test:** locul cel mai sigur. Nu sunt implicați clienți reali sau statistici reale. Este varianta obișnuită.
+"**Directly on the live shop:** it works too, because the pages the popup opens do not report to your analytics (see the next section). The test cart is created on the live shop for a few seconds.","**Direct pe magazinul live:** funcționează și așa, pentru că paginile deschise de popup nu raportează către statisticile tale (vezi secțiunea următoare). Coșul de test există pe magazinul live câteva secunde."
+"When the run ends, the temporary cart is deleted.","La sfârșitul rulării, coșul temporar este șters."
+"Collect again whenever you install, update or remove a module or change the theme.","Colectează din nou ori de câte ori instalezi, actualizezi sau elimini un modul sau schimbi tema."
+Your statistics stay clean,Statisticile tale rămân curate
+"The popup opens pages like a visitor, so without care it would add fake visits and a fake ""add to cart"" to your statistics. For these pages only, tracking is switched off: [[gtm]] sends nothing to Google Tag Manager, and the Google Analytics that ships with Magento stays silent too. Normal visitors are never affected.","Popup-ul deschide paginile ca un vizitator, deci fără grijă ar adăuga vizite false și un „adaugă în coș” fals în statisticile tale. Doar pentru aceste pagini, urmărirea este oprită: [[gtm]] nu trimite nimic către Google Tag Manager, iar Google Analytics livrat cu Magento rămâne și el tăcut. Vizitatorii obișnuiți nu sunt afectați niciodată."
+This is why we recommend using JS Bundler together with [[gtm]]: both are made by SMCstylus and they know about each other.,De aceea recomandăm folosirea JS Bundler împreună cu [[gtm]]: ambele sunt făcute de SMCstylus și se cunosc între ele.
+"Only these two are controlled. Other trackers on the pages, such as the Trusted Shops widget or pixels added by third-party modules or by the theme, are not under our control and may still see the popup visits. Collect on the staging shop if you use such trackers.","Doar aceste două sunt controlate. Alte sisteme de urmărire din pagini, precum widgetul Trusted Shops sau pixelii adăugați de module terțe ori de temă, nu sunt sub controlul nostru și pot vedea totuși vizitele popup-ului. Colectează pe magazinul de test dacă folosești astfel de sisteme."
+Checking the bundles,Verificarea pachetelor
+"**Status** shows, for every language, whether each bundle is Current (good), Stale (a module changed since it was built) or Missing. Use **Build** to rebuild; the bundles are also rebuilt by themselves at the end of every static content deploy.","**Status** arată, pentru fiecare limbă, dacă fiecare pachet este actual (Current, bine), depășit (Stale: un modul s-a schimbat de la construire) sau lipsă (Missing). Folosește **Build** pentru reconstruire; pachetele se reconstruiesc singure și la finalul fiecărui deploy de conținut static."
+Bundling is switched on or off in **Settings**. The Checkout page is left off on purpose: a mistake there could cost orders.,Gruparea se pornește sau se oprește în **Settings**. Pagina Checkout rămâne oprită intenționat: o greșeală acolo ar putea costa comenzi.
+Moving the lists between shops,Mutarea listelor între magazine
+"On the Status page, **Export list** saves the collected lists of a theme as a small file, and **Import list** loads such a file on another shop (for example from staging to live). Import replaces the lists of that theme, then run Build.","Pe pagina Status, **Export list** salvează listele colectate ale unei teme într-un fișier mic, iar **Import list** încarcă un astfel de fișier pe alt magazin (de exemplu de pe test pe live). Importul înlocuiește listele acelei teme, apoi rulează Build."
+If something looks wrong,Dacă ceva arată ciudat
+Open **Settings** and set Enabled to No. Pages go back to the normal scripts at once.,Deschide **Settings** și setează Enabled pe Nu. Paginile revin imediat la scripturile obișnuite.
+Flush the Magento cache (and the Cloudflare cache if you use it).,"Golește cache-ul Magento (și cache-ul Cloudflare, dacă îl folosești)."
+"If you still use Magepack, switch its bundling back on and rebuild its files, as described in the deploy notes.","Dacă mai folosești Magepack, repornește gruparea lui și reconstruiește fișierele, așa cum e descris în notele de deploy."
+"Nothing is lost: your lists stay saved, and you can switch JS Bundler on again later.",Nu se pierde nimic: listele rămân salvate și poți porni JS Bundler din nou mai târziu.
+The admin session ended or the save failed. Log in again and collect again.,Sesiunea de administrare s-a încheiat sau salvarea a eșuat. Autentifică-te din nou și repornește colectarea.

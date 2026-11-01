@@ -1,0 +1,14 @@
+<?php
+/**
+ * SMCstylus_JsBundler – collector script tag, printed only with a valid collect token.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-js-bundler
+ */
+/** @var \SMCstylus\JsBundler\Block\Collector $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
+?>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', $block->attributes()) ?>

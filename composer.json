@@ -1,0 +1,78 @@
+{
+    "name": "smcstylus/module-js-bundler",
+    "description": "SMCstylus JS Bundler (Magento 2) – bundles the RequireJS modules each page type really loads into one file per theme, locale and page type; replaces MageSuite Magepack without Node.",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "MIT",
+    "require": {
+        "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0",
+        "magento/framework": "*",
+        "magento/module-csp": "*",
+        "smcstylus/module-main-core": ">=1.18.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "SMCstylus\\JsBundler\\": ""
+        }
+    },
+    "authors": [
+        {
+            "name": "Mihai Calin Simion",
+            "email": "simion.mihai.calin@gmail.com",
+            "homepage": "https://smcstylus.com",
+            "role": "Lead Developer"
+        },
+        {
+            "name": "SMCstylus Dev Team",
+            "homepage": "https://www.smcstylus.com/",
+            "role": "Maintainer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/smcstylus/magento2-js-bundler/issues",
+        "source": "https://github.com/smcstylus/magento2-js-bundler"
+    },
+    "homepage": "https://github.com/smcstylus/magento2-js-bundler",
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "extra": {
+        "map": [
+            [
+                "*",
+                "SMCstylus/JsBundler"
+            ]
+        ],
+        "smcstylus": {
+            "icon_class": "ri-stack-line",
+            "menu_group": "developer",
+            "urls": {
+                "repository": "https://github.com/smcstylus/magento2-js-bundler",
+                "docs": "https://github.com/smcstylus/magento2-js-bundler#readme",
+                "changelog": "https://github.com/smcstylus/magento2-js-bundler/blob/main/CHANGELOG.md"
+            },
+            "release_date": "2026-11-01",
+            "magento": {
+                "min": "2.4.6-p6",
+                "maxTested": "2.4.6-p15"
+            },
+            "php": {
+                "min": "8.1",
+                "maxTested": "8.1"
+            },
+            "requires": [
+                "SMCstylus_MainCore>=1.18.0"
+            ],
+            "keywords": [
+                "magento2",
+                "javascript",
+                "requirejs",
+                "bundling",
+                "performance",
+                "smcstylus"
+            ]
+        }
+    }
+}

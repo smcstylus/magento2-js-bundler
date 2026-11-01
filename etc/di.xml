@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_JsBundler – dependency injection.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-js-bundler
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Deploy\Service\DeployStaticContent">
+        <!-- After Magento_Csp storeAssetIntegrityHashes, so the bundle hashes are not wiped. -->
+        <plugin name="smcjsbundler_after_static_deploy" type="SMCstylus\JsBundler\Plugin\AfterStaticDeploy" sortOrder="1000"/>
+    </type>
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="smcjsbundler_build" xsi:type="object">SMCstylus\JsBundler\Console\Command\Build</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

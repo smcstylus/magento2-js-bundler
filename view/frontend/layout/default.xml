@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_JsBundler – frontend loader layout.
+ *
+ * The block adds its scripts as page assets right after require.js (before mixins.js) in _prepareLayout;
+ * head.additional only carries its preload/prefetch hints.
+ * The collector block prints its script tag at the end of the body, and only when the URL carries a valid signed
+ * collect token (module list collection from the admin).
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-js-bundler
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="head.additional">
+            <block class="SMCstylus\JsBundler\Block\Loader" name="smcjsbundler.loader">
+                <arguments>
+                    <argument name="cache_lifetime" xsi:type="number">86400</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+        <referenceContainer name="before.body.end">
+            <block class="SMCstylus\JsBundler\Block\Collector" name="smcjsbundler.collector"/>
+        </referenceContainer>
+    </body>
+</page>

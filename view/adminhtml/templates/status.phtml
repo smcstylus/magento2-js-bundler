@@ -1,0 +1,116 @@
+<?php
+/**
+ * SMCstylus_JsBundler – Status page.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-js-bundler
+ */
+/** @var \SMCstylus\JsBundler\Block\Adminhtml\Status $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$themes = $block->themes();
+$formKey = $block->getFormKey();
+$labels = ['current' => __('Current'), 'stale' => __('Stale'), 'missing' => __('Missing'), 'empty' => __('Empty')];
+?>
+<div class="admin__scope-old">
+    <p><?= $escaper->escapeHtml($block->isEnabled() ? __('Bundling is on.') : __('Bundling is off (Stores > Configuration > SMCstylus > JS Bundler).')) ?></p>
+
+    <div class="actions">
+        <a class="action-default" href="<?= $escaper->escapeUrl($block->getUrl('smcjsbundler/collect/index')) ?>"><?= $escaper->escapeHtml(__('Collect')) ?></a>
+        <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('smcjsbundler/status/build')) ?>" style="display:inline">
+            <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($formKey) ?>"/>
+            <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Build')) ?></button>
+        </form>
+        <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('smcjsbundler/status/clear')) ?>" style="display:inline"
+              onsubmit="return confirm(this.dataset.confirm)" data-confirm="<?= $escaper->escapeHtmlAttr(__('Remove all bundle files? Pages load without bundles until the next build.')) ?>">
+            <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($formKey) ?>"/>
+            <button type="submit" class="action-default"><?= $escaper->escapeHtml(__('Clear bundles')) ?></button>
+        </form>
+    </div>
+
+    <?php if ($themes): ?>
+    <div class="actions" style="margin-top:1.5rem">
+        <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('smcjsbundler/listTransfer/export')) ?>" style="display:inline">
+            <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($formKey) ?>"/>
+            <select name="theme" class="admin__control-select" aria-label="<?= $escaper->escapeHtmlAttr(__('Theme')) ?>">
+                <?php foreach ($themes as $theme => $has): ?>
+                    <?php if ($has): ?><option value="<?= $escaper->escapeHtmlAttr($theme) ?>"><?= $escaper->escapeHtml($theme) ?></option><?php endif; ?>
+                <?php endforeach; ?>
+            </select>
+            <button type="submit" class="action-default"><?= $escaper->escapeHtml(__('Export list')) ?></button>
+        </form>
+        <form method="post" enctype="multipart/form-data" action="<?= $escaper->escapeUrl($block->getUrl('smcjsbundler/listTransfer/import')) ?>" style="display:inline;margin-left:1.5rem"
+              onsubmit="return confirm(this.dataset.confirm.replace('%1', this.theme.value))" data-confirm="<?= $escaper->escapeHtmlAttr(__('Replace the lists of %1 with the ones in this file?')) ?>">
+            <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($formKey) ?>"/>
+            <select name="theme" class="admin__control-select" aria-label="<?= $escaper->escapeHtmlAttr(__('Theme')) ?>">
+                <?php foreach (array_keys($themes) as $theme): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr($theme) ?>"><?= $escaper->escapeHtml($theme) ?></option>
+                <?php endforeach; ?>
+            </select>
+            <input type="file" name="list_file" accept="application/json,.json" required aria-label="<?= $escaper->escapeHtmlAttr(__('List file (JSON, max 1 MB)')) ?>"/>
+            <button type="submit" class="action-default"><?= $escaper->escapeHtml(__('Import list')) ?></button>
+        </form>
+    </div>
+    <?php endif; ?>
+
+    <?php if ($last = $block->lastBuild()): ?>
+        <h3 style="margin-top:2rem"><?= $escaper->escapeHtml(__('Last build')) ?></h3>
+        <p><?= $escaper->escapeHtml(__('%1 UTC, %2 s', $last['at'], $last['seconds'])) ?>
+            <?= $escaper->escapeHtml($last['errors'] ? __('with errors:') : __('without errors.')) ?></p>
+        <?php if ($last['errors']): ?>
+            <ul>
+            <?php foreach ($last['errors'] as $err): ?>
+                <li><?= $escaper->escapeHtml((string)$err) ?></li>
+            <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>
+    <?php endif; ?>
+
+    <?php $groups = $block->groups(); ?>
+    <?php if (!$groups): ?>
+        <p style="margin-top:1.5rem"><?= $escaper->escapeHtml(__('No module list yet. Run Collect first.')) ?></p>
+    <?php endif; ?>
+    <?php foreach ($groups as $g): ?>
+        <h3 style="margin-top:2rem"><?= $escaper->escapeHtml($g['theme'] . ' - ' . $g['locale']) ?></h3>
+        <table class="data-grid">
+            <thead><tr>
+                <?php foreach ([__('Page type'), __('State'), __('Size'), __('Gzip (est.)'), __('Modules'), __('Built (UTC)'), __('Collected (UTC)'), __('Skipped')] as $h): ?>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml($h) ?></th>
+                <?php endforeach; ?>
+            </tr></thead>
+            <tbody>
+            <?php foreach ($g['types'] as $t): ?>
+                <tr>
+                    <td><?= $escaper->escapeHtml($t['type']) ?></td>
+                    <td><strong><?= $escaper->escapeHtml($labels[$t['state']]) ?></strong></td>
+                    <td><?= $escaper->escapeHtml($block->bytes($t['size'])) ?></td>
+                    <td><?= $escaper->escapeHtml($block->bytes($t['gzip'])) ?></td>
+                    <td><?= $t['modules'] === null ? '-' : (int)$t['modules'] ?></td>
+                    <td><?= $escaper->escapeHtml($t['built_at'] ?: '-') ?></td>
+                    <td><?= $escaper->escapeHtml($t['collected_at'] ?: '-') ?></td>
+                    <td>
+                        <?php if ($t['skipped']): ?>
+                            <details><summary><?= count($t['skipped']) ?></summary>
+                                <ul>
+                                <?php foreach ($t['skipped'] as $name => $why): ?>
+                                    <li><?= $escaper->escapeHtml($name . ': ' . $why) ?></li>
+                                <?php endforeach; ?>
+                                </ul>
+                            </details>
+                        <?php else: ?>0<?php endif; ?>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+        <?php if ($g['report']['missing_in_bundles']): ?>
+            <p><strong><?= $escaper->escapeHtml(__('Modules used by the collected pages that are in no bundle:')) ?></strong>
+                <?= $escaper->escapeHtml(implode(', ', $g['report']['missing_in_bundles'])) ?></p>
+        <?php endif; ?>
+        <?php if ($g['report']['gone_from_disk']): ?>
+            <p><strong><?= $escaper->escapeHtml(__('Modules in the list whose file no longer exists:')) ?></strong>
+                <?= $escaper->escapeHtml(implode(', ', $g['report']['gone_from_disk'])) ?></p>
+        <?php endif; ?>
+    <?php endforeach; ?>
+</div>

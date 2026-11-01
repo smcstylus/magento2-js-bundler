@@ -1,0 +1,139 @@
+"%1 UTC, %2 s","%1 UTC, %2 s"
+About,About
+About Page,About Page
+Always Include Modules,Always Include Modules
+A module goes into the common bundle when at least this many page types load it. 0: all enabled page types except checkout.,A module goes into the common bundle when at least this many page types load it. 0: all enabled page types except checkout.
+"A popup visits one example page of each type on the storefront; the JavaScript modules each page really loads are validated and stored as the list for the theme. Run it on the staging store, so no real order data or live analytics are touched. The guest cart created for the run is deleted at the end.","A popup visits one example page of each type on the storefront; the JavaScript modules each page really loads are validated and stored as the list for the theme. Run it on the staging store, so no real order data or live analytics are touched. The guest cart created for the run is deleted at the end."
+Build Bundles,Build Bundles
+Build,Build
+Built (UTC),Built (UTC)
+Bundles,Bundles
+"Bundles the RequireJS modules each page type really loads into one file per theme, locale and page type.","Bundles the RequireJS modules each page type really loads into one file per theme, locale and page type."
+Bundling is off (Stores > Configuration > SMCstylus > JS Bundler).,Bundling is off (Stores > Configuration > SMCstylus > JS Bundler).
+Bundling is on.,Bundling is on.
+Cart,Cart
+Category Pages,Category Pages
+Checkout,Checkout
+Choose a deployed theme.,Choose a deployed theme.
+Choose a theme that has module lists.,Choose a theme that has module lists.
+Clear bundles,Clear bundles
+CMS Pages,CMS Pages
+Collect and Import Module Lists,Collect and Import Module Lists
+Collected (UTC),Collected (UTC)
+Collecting...,Collecting...
+Collecting,Collecting
+Collect Module Lists,Collect Module Lists
+Collect URLs,Collect URLs
+Collect,Collect
+Common Bundle Threshold,Common Bundle Threshold
+Current,Current
+Done.,Done.
+Empty,Empty
+Enabled,Enabled
+"Everything runs in PHP inside Magento, and the storefront falls back to the normal scripts when a bundle is missing.","Everything runs in PHP inside Magento, and the storefront falls back to the normal scripts when a bundle is missing."
+Export list,Export list
+Fewer requests,Fewer requests
+General,General
+Gzip (est.),Gzip (est.)
+Import list,Import list
+Invalid admin origin.,Invalid admin origin.
+Invalid collect token.,Invalid collect token.
+Invalid form key. Reload the page.,Invalid form key. Reload the page.
+Invalid list for page type %1.,Invalid list for page type %1.
+Invalid module list.,Invalid module list.
+Invalid theme or page type.,Invalid theme or page type.
+JS Bundler,JS Bundler
+"JSON: one example URL per page type, for example {""cms"":""/"",""product"":""/some-product.html""}.","JSON: one example URL per page type, for example {""cms"":""/"",""product"":""/some-product.html""}."
+Last build,Last build
+"List file (JSON, max 1 MB)","List file (JSON, max 1 MB)"
+Minify Bundles,Minify Bundles
+Missing,Missing
+Modules in the list whose file no longer exists:,Modules in the list whose file no longer exists:
+Modules used by the collected pages that are in no bundle:,Modules used by the collected pages that are in no bundle:
+Modules,Modules
+Never Bundle Modules,Never Bundle Modules
+No admin session.,No admin session.
+No answer from the page in time.,No answer from the page in time.
+No file was uploaded.,No file was uploaded.
+No module list yet. Run Collect first.,No module list yet. Run Collect first.
+"No Node, no extra services","No Node, no extra services"
+Not a JS Bundler list file.,Not a JS Bundler list file.
+Not a store address of this installation.,Not a store address of this installation.
+No URL to visit.,No URL to visit.
+Off by default: the checkout is the page where a mistake costs orders.,Off by default: the checkout is the page where a mistake costs orders.
+"Off: the storefront loads every script as before, the screens stay available.","Off: the storefront loads every script as before, the screens stay available."
+One file per page type,One file per page type
+One module name per line.,One module name per line.
+"One page per line: type (cms, category, product, cart, checkout), a space, the full address. Leave empty to use the proposed pages.","One page per line: type (cms, category, product, cart, checkout), a space, the full address. Leave empty to use the proposed pages."
+Only whitespace and comments are removed.,Only whitespace and comments are removed.
+Pages to visit,Pages to visit
+Page Types,Page Types
+Page type,Page type
+Prefetch Bundles of Other Page Types,Prefetch Bundles of Other Page Types
+Preload Bundles,Preload Bundles
+Product Pages,Product Pages
+Propose pages,Propose pages
+Rejected in %1: %2 (%3),Rejected in %1: %2 (%3)
+Remove all bundle files? Pages load without bundles until the next build.,Remove all bundle files? Pages load without bundles until the next build.
+Replace the lists of %1 with the ones in this file?,Replace the lists of %1 with the ones in this file?
+Settings,Settings
+Size,Size
+Skipped,Skipped
+SMCstylus JS Bundler - About,SMCstylus JS Bundler - About
+SMCstylus JS Bundler - Collect module lists,SMCstylus JS Bundler - Collect module lists
+SMCstylus JS Bundler - Status,SMCstylus JS Bundler - Status
+SMCstylus Modules,SMCstylus Modules
+Stale,Stale
+State,State
+Status,Status
+Store view,Store view
+The build failed: %1,The build failed: %1
+The bundles were built.,The bundles were built.
+The bundles were removed. Pages load without bundles until the next build.,The bundles were removed. Pages load without bundles until the next build.
+The cart step saw no cart; its list was not saved.,The cart step saw no cart; its list was not saved.
+The file is larger than 1 MB.,The file is larger than 1 MB.
+The file is not valid JSON.,The file is not valid JSON.
+The import failed.,The import failed.
+The lists were imported.,The lists were imported.
+Theme %1 has no deployed static content.,Theme %1 has no deployed static content.
+Theme,Theme
+The page is not of the expected type.,The page is not of the expected type.
+The page types that get a bundle.,The page types that get a bundle.
+"The popup is logged in as a customer, so no product was added to the cart.","The popup is logged in as a customer, so no product was added to the cart."
+The popup was blocked. Allow popups for this page and try again.,The popup was blocked. Allow popups for this page and try again.
+The popup was closed before the run ended.,The popup was closed before the run ended.
+"The storefront fetches a few bundles instead of hundreds of small scripts, with preload and prefetch hints.","The storefront fetches a few bundles instead of hundreds of small scripts, with preload and prefetch hints."
+This store view has no deployed static content for its theme and locale.,This store view has no deployed static content for its theme and locale.
+Unknown list source.,Unknown list source.
+View Status,View Status
+What it does,What it does
+with errors:,with errors:
+without errors.,without errors.
+"No (default): the bundles of the page are hinted with low-priority prefetch. Yes: high-priority preload, which competes with the page styles.","No (default): the bundles of the page are hinted with low-priority prefetch. Yes: high-priority preload, which competes with the page styles."
+SMCstylus JS Bundler - Help,SMCstylus JS Bundler - Help
+Help Page,Help Page
+Help,Help
+What this module does,What this module does
+"Your shop loads many small script files, and every visitor's browser has to fetch them one by one. JS Bundler packs the scripts each kind of page really needs (home, category, product, cart) into a few bigger files, so pages open with far fewer requests.","Your shop loads many small script files, and every visitor's browser has to fetch them one by one. JS Bundler packs the scripts each kind of page really needs (home, category, product, cart) into a few bigger files, so pages open with far fewer requests."
+"It runs inside Magento, needs nothing else installed, and replaces the Magepack module. If a bundle is ever missing or damaged, the page simply loads the normal scripts: nothing breaks, it is only slower.","It runs inside Magento, needs nothing else installed, and replaces the Magepack module. If a bundle is ever missing or damaged, the page simply loads the normal scripts: nothing breaks, it is only slower."
+Collecting the module lists,Collecting the module lists
+"To know which scripts a page needs, the module has to look at real pages once. Open **Collect Module Lists**: a popup visits one example page of each type, like a visitor would, and writes down the scripts it used. On a product page it also adds a product to a temporary guest cart, to see the cart scripts.","To know which scripts a page needs, the module has to look at real pages once. Open **Collect Module Lists**: a popup visits one example page of each type, like a visitor would, and writes down the scripts it used. On a product page it also adds a product to a temporary guest cart, to see the cart scripts."
+"**On the staging shop:** the safest place. No real customers, no real statistics are involved. This is the normal way.","**On the staging shop:** the safest place. No real customers, no real statistics are involved. This is the normal way."
+"**Directly on the live shop:** it works too, because the pages the popup opens do not report to your analytics (see the next section). The test cart is created on the live shop for a few seconds.","**Directly on the live shop:** it works too, because the pages the popup opens do not report to your analytics (see the next section). The test cart is created on the live shop for a few seconds."
+"When the run ends, the temporary cart is deleted.","When the run ends, the temporary cart is deleted."
+"Collect again whenever you install, update or remove a module or change the theme.","Collect again whenever you install, update or remove a module or change the theme."
+Your statistics stay clean,Your statistics stay clean
+"The popup opens pages like a visitor, so without care it would add fake visits and a fake ""add to cart"" to your statistics. For these pages only, tracking is switched off: [[gtm]] sends nothing to Google Tag Manager, and the Google Analytics that ships with Magento stays silent too. Normal visitors are never affected.","The popup opens pages like a visitor, so without care it would add fake visits and a fake ""add to cart"" to your statistics. For these pages only, tracking is switched off: [[gtm]] sends nothing to Google Tag Manager, and the Google Analytics that ships with Magento stays silent too. Normal visitors are never affected."
+This is why we recommend using JS Bundler together with [[gtm]]: both are made by SMCstylus and they know about each other.,This is why we recommend using JS Bundler together with [[gtm]]: both are made by SMCstylus and they know about each other.
+"Only these two are controlled. Other trackers on the pages, such as the Trusted Shops widget or pixels added by third-party modules or by the theme, are not under our control and may still see the popup visits. Collect on the staging shop if you use such trackers.","Only these two are controlled. Other trackers on the pages, such as the Trusted Shops widget or pixels added by third-party modules or by the theme, are not under our control and may still see the popup visits. Collect on the staging shop if you use such trackers."
+Checking the bundles,Checking the bundles
+"**Status** shows, for every language, whether each bundle is Current (good), Stale (a module changed since it was built) or Missing. Use **Build** to rebuild; the bundles are also rebuilt by themselves at the end of every static content deploy.","**Status** shows, for every language, whether each bundle is Current (good), Stale (a module changed since it was built) or Missing. Use **Build** to rebuild; the bundles are also rebuilt by themselves at the end of every static content deploy."
+Bundling is switched on or off in **Settings**. The Checkout page is left off on purpose: a mistake there could cost orders.,Bundling is switched on or off in **Settings**. The Checkout page is left off on purpose: a mistake there could cost orders.
+Moving the lists between shops,Moving the lists between shops
+"On the Status page, **Export list** saves the collected lists of a theme as a small file, and **Import list** loads such a file on another shop (for example from staging to live). Import replaces the lists of that theme, then run Build.","On the Status page, **Export list** saves the collected lists of a theme as a small file, and **Import list** loads such a file on another shop (for example from staging to live). Import replaces the lists of that theme, then run Build."
+If something looks wrong,If something looks wrong
+Open **Settings** and set Enabled to No. Pages go back to the normal scripts at once.,Open **Settings** and set Enabled to No. Pages go back to the normal scripts at once.
+Flush the Magento cache (and the Cloudflare cache if you use it).,Flush the Magento cache (and the Cloudflare cache if you use it).
+"If you still use Magepack, switch its bundling back on and rebuild its files, as described in the deploy notes.","If you still use Magepack, switch its bundling back on and rebuild its files, as described in the deploy notes."
+"Nothing is lost: your lists stay saved, and you can switch JS Bundler on again later.","Nothing is lost: your lists stay saved, and you can switch JS Bundler on again later."
+The admin session ended or the save failed. Log in again and collect again.,The admin session ended or the save failed. Log in again and collect again.

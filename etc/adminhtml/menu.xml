@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_JsBundler – Admin Menu Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-js-bundler
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="SMCstylus_JsBundler::section" title="JS Bundler" module="SMCstylus_JsBundler"
+             parent="SMCstylus_MainCore::root" sortOrder="300" resource="Magento_Backend::admin"/>
+        <add id="SMCstylus_JsBundler::status" title="Status" module="SMCstylus_JsBundler"
+             parent="SMCstylus_JsBundler::section" action="smcjsbundler/status/index" sortOrder="300"
+             resource="SMCstylus_JsBundler::status"/>
+        <add id="SMCstylus_JsBundler::collect" title="Collect Module Lists" module="SMCstylus_JsBundler"
+             parent="SMCstylus_JsBundler::section" action="smcjsbundler/collect/index" sortOrder="301"
+             resource="SMCstylus_JsBundler::collect"/>
+        <add id="SMCstylus_JsBundler::settings" title="Settings" module="SMCstylus_JsBundler"
+             parent="SMCstylus_JsBundler::section" action="adminhtml/system_config/edit/section/smc_jsbundler"
+             sortOrder="302" resource="SMCstylus_JsBundler::settings"/>
+        <add id="SMCstylus_JsBundler::help" title="Help" module="SMCstylus_JsBundler"
+             parent="SMCstylus_JsBundler::section" action="smcjsbundler/help/index" sortOrder="303"
+             resource="SMCstylus_JsBundler::help"/>
+        <add id="SMCstylus_JsBundler::about" title="About" module="SMCstylus_JsBundler"
+             parent="SMCstylus_JsBundler::section" action="smcjsbundler/about/index" sortOrder="304"
+             resource="SMCstylus_JsBundler::about"/>
+    </menu>
+</config>

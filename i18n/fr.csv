@@ -1,0 +1,139 @@
+"%1 UTC, %2 s","%1 UTC, %2 s"
+About,À propos
+About Page,Page À propos
+Always Include Modules,Modules toujours inclus
+A module goes into the common bundle when at least this many page types load it. 0: all enabled page types except checkout.,Un module va dans le bundle commun quand au moins ce nombre de types de page le charge. 0 : tous les types de page activés sauf le checkout.
+"A popup visits one example page of each type on the storefront; the JavaScript modules each page really loads are validated and stored as the list for the theme. Run it on the staging store, so no real order data or live analytics are touched. The guest cart created for the run is deleted at the end.","Une fenêtre contextuelle visite une page d'exemple de chaque type sur la boutique ; les modules JavaScript réellement chargés par chaque page sont validés et enregistrés comme liste du thème. Lancez-la sur la boutique de test, afin de ne toucher ni aux vraies commandes ni aux statistiques réelles. Le panier invité créé pour l'exécution est supprimé à la fin."
+Build Bundles,Construire les bundles
+Build,Construire
+Built (UTC),Construit (UTC)
+Bundles,Bundles
+"Bundles the RequireJS modules each page type really loads into one file per theme, locale and page type.","Regroupe les modules RequireJS que chaque type de page charge réellement en un fichier par thème, langue et type de page."
+Bundling is off (Stores > Configuration > SMCstylus > JS Bundler).,Le regroupement est désactivé (Boutiques > Configuration > SMCstylus > JS Bundler).
+Bundling is on.,Le regroupement est activé.
+Cart,Panier
+Category Pages,Pages catégorie
+Checkout,Checkout
+Choose a deployed theme.,Choisissez un thème déployé.
+Choose a theme that has module lists.,Choisissez un thème qui a des listes de modules.
+Clear bundles,Supprimer les bundles
+CMS Pages,Pages CMS
+Collect and Import Module Lists,Collecter et importer les listes de modules
+Collected (UTC),Collecté (UTC)
+Collecting...,Collecte en cours...
+Collecting,Collecte
+Collect Module Lists,Collecter les listes de modules
+Collect URLs,URL à collecter
+Collect,Collecter
+Common Bundle Threshold,Seuil du bundle commun
+Current,À jour
+Done.,Terminé.
+Empty,Vide
+Enabled,Activé
+"Everything runs in PHP inside Magento, and the storefront falls back to the normal scripts when a bundle is missing.","Tout s'exécute en PHP dans Magento, et la boutique revient aux scripts normaux quand un bundle manque."
+Export list,Exporter la liste
+Fewer requests,Moins de requêtes
+General,Général
+Gzip (est.),Gzip (est.)
+Import list,Importer la liste
+Invalid admin origin.,Origine d'administration invalide.
+Invalid collect token.,Jeton de collecte invalide.
+Invalid form key. Reload the page.,Clé de formulaire invalide. Rechargez la page.
+Invalid list for page type %1.,Liste invalide pour le type de page %1.
+Invalid module list.,Liste de modules invalide.
+Invalid theme or page type.,Thème ou type de page invalide.
+JS Bundler,JS Bundler
+"JSON: one example URL per page type, for example {""cms"":""/"",""product"":""/some-product.html""}.","JSON : une URL d'exemple par type de page, par exemple {""cms"":""/"",""product"":""/un-produit.html""}."
+Last build,Dernière construction
+"List file (JSON, max 1 MB)","Fichier de liste (JSON, 1 Mo max)"
+Minify Bundles,Minifier les bundles
+Missing,Manquant
+Modules in the list whose file no longer exists:,Modules de la liste dont le fichier n'existe plus :
+Modules used by the collected pages that are in no bundle:,Modules utilisés par les pages collectées qui ne sont dans aucun bundle :
+Modules,Modules
+Never Bundle Modules,Modules jamais regroupés
+No admin session.,Pas de session d'administration.
+No answer from the page in time.,Pas de réponse de la page à temps.
+No file was uploaded.,Aucun fichier n'a été envoyé.
+No module list yet. Run Collect first.,Pas encore de liste de modules. Lancez d'abord la collecte.
+"No Node, no extra services","Sans Node, sans service supplémentaire"
+Not a JS Bundler list file.,Ce n'est pas un fichier de liste JS Bundler.
+Not a store address of this installation.,Pas une adresse de boutique de cette installation.
+No URL to visit.,Aucune URL à visiter.
+Off by default: the checkout is the page where a mistake costs orders.,Désactivé par défaut : le checkout est la page où une erreur coûte des commandes.
+"Off: the storefront loads every script as before, the screens stay available.","Désactivé : la boutique charge chaque script comme avant, les écrans restent disponibles."
+One file per page type,Un fichier par type de page
+One module name per line.,Un nom de module par ligne.
+"One page per line: type (cms, category, product, cart, checkout), a space, the full address. Leave empty to use the proposed pages.","Une page par ligne : type (cms, category, product, cart, checkout), un espace, l'adresse complète. Laissez vide pour utiliser les pages proposées."
+Only whitespace and comments are removed.,Seuls les espaces et les commentaires sont supprimés.
+Pages to visit,Pages à visiter
+Page Types,Types de page
+Page type,Type de page
+Prefetch Bundles of Other Page Types,Préchargement des bundles des autres types de page
+Preload Bundles,Préchargement des bundles
+Product Pages,Pages produit
+Propose pages,Proposer des pages
+Rejected in %1: %2 (%3),Refusé dans %1 : %2 (%3)
+Remove all bundle files? Pages load without bundles until the next build.,Supprimer tous les fichiers de bundle ? Les pages se chargent sans bundles jusqu'à la prochaine construction.
+Replace the lists of %1 with the ones in this file?,Remplacer les listes de %1 par celles de ce fichier ?
+Settings,Paramètres
+Size,Taille
+Skipped,Ignoré
+SMCstylus JS Bundler - About,SMCstylus JS Bundler - À propos
+SMCstylus JS Bundler - Collect module lists,SMCstylus JS Bundler - Collecte des listes de modules
+SMCstylus JS Bundler - Status,SMCstylus JS Bundler - État
+SMCstylus Modules,Modules SMCstylus
+Stale,Périmé
+State,État
+Status,État
+Store view,Vue boutique
+The build failed: %1,La construction a échoué : %1
+The bundles were built.,Les bundles ont été construits.
+The bundles were removed. Pages load without bundles until the next build.,Les bundles ont été supprimés. Les pages se chargent sans bundles jusqu'à la prochaine construction.
+The cart step saw no cart; its list was not saved.,L'étape panier n'a vu aucun panier ; sa liste n'a pas été enregistrée.
+The file is larger than 1 MB.,Le fichier dépasse 1 Mo.
+The file is not valid JSON.,Le fichier n'est pas un JSON valide.
+The import failed.,L'importation a échoué.
+The lists were imported.,Les listes ont été importées.
+Theme %1 has no deployed static content.,Le thème %1 n'a pas de contenu statique déployé.
+Theme,Thème
+The page is not of the expected type.,La page n'est pas du type attendu.
+The page types that get a bundle.,Les types de page qui reçoivent un bundle.
+"The popup is logged in as a customer, so no product was added to the cart.","La fenêtre est connectée comme client, aucun produit n'a donc été ajouté au panier."
+The popup was blocked. Allow popups for this page and try again.,La fenêtre a été bloquée. Autorisez les fenêtres contextuelles pour cette page et réessayez.
+The popup was closed before the run ended.,La fenêtre a été fermée avant la fin de l'exécution.
+"The storefront fetches a few bundles instead of hundreds of small scripts, with preload and prefetch hints.","La boutique charge quelques bundles au lieu de centaines de petits scripts, avec des indications de préchargement."
+This store view has no deployed static content for its theme and locale.,Cette vue boutique n'a pas de contenu statique déployé pour son thème et sa langue.
+Unknown list source.,Source de liste inconnue.
+View Status,Voir l'état
+What it does,Ce que ça fait
+with errors:,avec des erreurs :
+without errors.,sans erreur.
+"No (default): the bundles of the page are hinted with low-priority prefetch. Yes: high-priority preload, which competes with the page styles.","Non (par défaut) : les bundles de la page sont signalés par un prefetch à basse priorité. Oui : preload à haute priorité, qui entre en concurrence avec les styles de la page."
+SMCstylus JS Bundler - Help,SMCstylus JS Bundler - Aide
+Help Page,Page d'aide
+Help,Aide
+What this module does,Ce que fait ce module
+"Your shop loads many small script files, and every visitor's browser has to fetch them one by one. JS Bundler packs the scripts each kind of page really needs (home, category, product, cart) into a few bigger files, so pages open with far fewer requests.","Votre boutique charge de nombreux petits fichiers de script, et le navigateur de chaque visiteur doit les récupérer un par un. JS Bundler regroupe les scripts dont chaque type de page a réellement besoin (accueil, catégorie, produit, panier) dans quelques fichiers plus gros, de sorte que les pages s'ouvrent avec beaucoup moins de requêtes."
+"It runs inside Magento, needs nothing else installed, and replaces the Magepack module. If a bundle is ever missing or damaged, the page simply loads the normal scripts: nothing breaks, it is only slower.","Il fonctionne dans Magento, n'a besoin de rien d'autre et remplace le module Magepack. Si un paquet manque ou est endommagé, la page charge simplement les scripts normaux : rien ne casse, c'est seulement plus lent."
+Collecting the module lists,Collecte des listes de modules
+"To know which scripts a page needs, the module has to look at real pages once. Open **Collect Module Lists**: a popup visits one example page of each type, like a visitor would, and writes down the scripts it used. On a product page it also adds a product to a temporary guest cart, to see the cart scripts.","Pour savoir quels scripts une page requiert, le module doit examiner de vraies pages une fois. Ouvrez **Collect Module Lists** : une fenêtre contextuelle visite une page d'exemple de chaque type, comme le ferait un visiteur, et note les scripts utilisés. Sur une page produit, elle ajoute aussi un produit à un panier invité temporaire, pour voir les scripts du panier."
+"**On the staging shop:** the safest place. No real customers, no real statistics are involved. This is the normal way.","**Sur la boutique de test :** l'endroit le plus sûr. Aucun vrai client, aucune vraie statistique n'est concernée. C'est la méthode normale."
+"**Directly on the live shop:** it works too, because the pages the popup opens do not report to your analytics (see the next section). The test cart is created on the live shop for a few seconds.","**Directement sur la boutique en ligne :** cela fonctionne aussi, car les pages ouvertes par la fenêtre ne remontent rien à vos statistiques (voir la section suivante). Le panier de test existe sur la boutique en ligne pendant quelques secondes."
+"When the run ends, the temporary cart is deleted.","À la fin de l'exécution, le panier temporaire est supprimé."
+"Collect again whenever you install, update or remove a module or change the theme.","Recommencez la collecte chaque fois que vous installez, mettez à jour ou supprimez un module, ou changez de thème."
+Your statistics stay clean,Vos statistiques restent propres
+"The popup opens pages like a visitor, so without care it would add fake visits and a fake ""add to cart"" to your statistics. For these pages only, tracking is switched off: [[gtm]] sends nothing to Google Tag Manager, and the Google Analytics that ships with Magento stays silent too. Normal visitors are never affected.","La fenêtre ouvre les pages comme un visiteur : sans précaution, elle ajouterait de fausses visites et un faux « ajout au panier » à vos statistiques. Pour ces pages uniquement, le suivi est coupé : [[gtm]] n'envoie rien à Google Tag Manager, et le Google Analytics fourni avec Magento reste muet lui aussi. Les visiteurs normaux ne sont jamais concernés."
+This is why we recommend using JS Bundler together with [[gtm]]: both are made by SMCstylus and they know about each other.,C'est pourquoi nous recommandons d'utiliser JS Bundler avec [[gtm]] : les deux sont conçus par SMCstylus et se connaissent.
+"Only these two are controlled. Other trackers on the pages, such as the Trusted Shops widget or pixels added by third-party modules or by the theme, are not under our control and may still see the popup visits. Collect on the staging shop if you use such trackers.","Seuls ces deux outils sont contrôlés. Les autres traceurs présents sur les pages, comme le widget Trusted Shops ou les pixels ajoutés par des modules tiers ou par le thème, ne sont pas sous notre contrôle et peuvent encore voir les visites de la fenêtre. Faites la collecte sur la boutique de test si vous utilisez de tels traceurs."
+Checking the bundles,Vérifier les paquets
+"**Status** shows, for every language, whether each bundle is Current (good), Stale (a module changed since it was built) or Missing. Use **Build** to rebuild; the bundles are also rebuilt by themselves at the end of every static content deploy.","**Status** indique, pour chaque langue, si chaque paquet est à jour (Current, bon), périmé (Stale : un module a changé depuis sa construction) ou absent (Missing). Utilisez **Build** pour reconstruire ; les paquets sont aussi reconstruits automatiquement à la fin de chaque déploiement du contenu statique."
+Bundling is switched on or off in **Settings**. The Checkout page is left off on purpose: a mistake there could cost orders.,Le regroupement s'active ou se désactive dans **Settings**. La page Checkout reste désactivée volontairement : une erreur ici pourrait coûter des commandes.
+Moving the lists between shops,Déplacer les listes entre boutiques
+"On the Status page, **Export list** saves the collected lists of a theme as a small file, and **Import list** loads such a file on another shop (for example from staging to live). Import replaces the lists of that theme, then run Build.","Sur la page Status, **Export list** enregistre les listes collectées d'un thème dans un petit fichier, et **Import list** charge ce fichier sur une autre boutique (par exemple du test vers la production). L'import remplace les listes de ce thème, puis lancez Build."
+If something looks wrong,Si quelque chose semble anormal
+Open **Settings** and set Enabled to No. Pages go back to the normal scripts at once.,Ouvrez **Settings** et réglez Enabled sur Non. Les pages reviennent aussitôt aux scripts normaux.
+Flush the Magento cache (and the Cloudflare cache if you use it).,Videz le cache Magento (et le cache Cloudflare si vous l'utilisez).
+"If you still use Magepack, switch its bundling back on and rebuild its files, as described in the deploy notes.","Si vous utilisez encore Magepack, réactivez son regroupement et reconstruisez ses fichiers, comme décrit dans les notes de déploiement."
+"Nothing is lost: your lists stay saved, and you can switch JS Bundler on again later.",Rien n'est perdu : vos listes restent enregistrées et vous pouvez réactiver JS Bundler plus tard.
+The admin session ended or the save failed. Log in again and collect again.,La session d'administration a pris fin ou l'enregistrement a échoué. Reconnectez-vous et relancez la collecte.

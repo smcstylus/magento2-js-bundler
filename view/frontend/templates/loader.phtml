@@ -1,0 +1,16 @@
+<?php
+/**
+ * SMCstylus_JsBundler – preload/prefetch hints for the current bundles.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-js-bundler
+ *
+ * @var \SMCstylus\JsBundler\Block\Loader $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+?>
+<?php foreach ($block->getLinks() as $link): ?>
+<link rel="<?= $escaper->escapeHtmlAttr($link['rel']) ?>" as="script" href="<?= $escaper->escapeUrl($link['href']) ?>"<?php if ($link['integrity']): ?> integrity="<?= $escaper->escapeHtmlAttr($link['integrity']) ?>" crossorigin="anonymous"<?php endif ?>/>
+<?php endforeach ?>
