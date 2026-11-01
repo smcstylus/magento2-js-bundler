@@ -95,6 +95,7 @@ bin/magento cache:flush
 - **Module lists from real pages:** the Collect page opens one example page of each type in a popup and records the modules it loads (signed short-lived token, validated against the files that exist). **Export** the list as JSON and **import** it elsewhere. The list can also be edited by hand (always include / never bundle).
 - **Prefetch hints** for the bundles of the current page (optional high-priority preload) and for the likely next page (category to product, product to cart).
 - **Tracking stays clean while collecting:** pages opened by the collector tell Main Core's `Tracking\Suppression` switch, so SMCstylus Google Tag Manager 1.1.0 and Magento's native Google Analytics send nothing for them. Other trackers are not controlled.
+- **Build event:** `smcjsbundler_build_after` is dispatched once per build with `files` (bundle and config files written) and `deleted` (older-generation files removed), paths relative to `pub/static`; not dispatched when the build fails.
 - **Status page** (SMCstylus Tools → JS Bundler): theme × locale × page type with state (current, stale, missing, empty), size (raw and estimated gzip), modules, dates, the last build report, and warnings when the list is old.
 - **Help page** in the admin with the same guide for shop owners.
 

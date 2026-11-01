@@ -13,6 +13,7 @@ declare(strict_types=1);
 namespace SMCstylus\JsBundler\Model;
 
 use Magento\Framework\Code\Minifier\Adapter\Js\JShrink;
+use Magento\Framework\Event\ManagerInterface as EventManager;
 use Magento\Framework\Lock\LockManagerInterface;
 use Psr\Log\LoggerInterface;
 use SMCstylus\JsBundler\Model\Amd\Namer;
@@ -22,6 +23,7 @@ use SMCstylus\JsBundler\Model\Sri\Writer as SriWriter;
 class Builder
 {
     private const LOCK = 'smc_jsbundler_build';
+    private const EVENT = 'smcjsbundler_build_after';
     private const TYPES = ['cms', 'category', 'product', 'cart', 'checkout'];
 
     public function __construct(
@@ -35,9 +37,16 @@ class Builder
         private readonly BuildRepository $builds,
         private readonly LockManagerInterface $lock,
         private readonly JShrink $shrink,
-        private readonly LoggerInterface $logger
+        private readonly LoggerInterface $logger,
+        private readonly EventManager $events
     ) {
     }
+
+    /** @var string[] files committed by the running build, relative to pub/static */
+    private array $written = [];
+
+    /** @var string[] files removed by the running build, relative to pub/static */
+    private array $deleted = [];
 
     /**
      * Builds every deployed theme/locale that has lists (or just the given theme and/or locale).
@@ -47,6 +56,7 @@ class Builder
     public function build(?string $theme = null, ?string $locale = null): array
     {
         $out = ['errors' => []];
+        $this->written = $this->deleted = [];
         $started = microtime(true);
         if (!$this->lock->lock(self::LOCK, 0)) {
             $out['errors'][] = 'Another JS Bundler build is running.';
@@ -74,6 +84,18 @@ class Builder
             $this->builds->saveReport($out['errors'], microtime(true) - $started);
         } catch (\Throwable $e) {
             $this->logger->warning('JsBundler: cannot keep the build report: ' . $e->getMessage());
+        }
+        // Only files of builds whose commit sequence completed (written) and the old files then removed (deleted); a
+        // failed theme/locale adds none, so a fully failed build dispatches nothing. An observer failure never fails the build.
+        if ($this->written || $this->deleted) {
+            try {
+                $this->events->dispatch(self::EVENT, [
+                    'files' => array_values(array_unique($this->written)),
+                    'deleted' => array_values(array_unique($this->deleted)),
+                ]);
+            } catch (\Throwable $e) {
+                $this->logger->error('JsBundler: ' . self::EVENT . ' observer failed: ' . $e->getMessage());
+            }
         }
 
         return $out;
@@ -167,6 +189,7 @@ class Builder
                 unset($staged[$i]);
             }
             $this->builds->replace($theme, $locale, $rows);
+            array_push($this->written, ...$newFiles);
         } finally {
             foreach ($staged as [$tmp]) {
                 @unlink($tmp);
@@ -182,7 +205,9 @@ class Builder
         ));
         foreach ($dir !== null ? (glob($dir . '/{bundle,requirejs-config}-*.js', GLOB_BRACE) ?: []) : [] as $abs) {
             if (!in_array($abs, $keep, true)) {
-                @unlink($abs);
+                if (@unlink($abs)) {
+                    $this->deleted[] = $base . 'smcjsbundler/' . basename($abs);
+                }
             }
         }
 

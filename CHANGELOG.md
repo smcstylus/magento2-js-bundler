@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-11-01
+
+### Added
+
+- Event `smcjsbundler_build_after` with `files` (every bundle and config file written) and `deleted` (older-generation files removed), paths relative to `pub/static`; dispatched once per build after the rows are committed, whenever it wrote or deleted anything; not dispatched when the build fails.
+
 ## [1.0.1] - 2026-11-01
 
 ### Changed
