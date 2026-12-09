@@ -154,6 +154,7 @@ Left behind: the tables `smcstylus_jsbundler_*`, the settings under `smc_jsbundl
 - Repository: <https://github.com/smcstylus/magento2-js-bundler>
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Issues: <https://github.com/smcstylus/magento2-js-bundler/issues>
+- Packagist: <https://packagist.org/packages/smcstylus/module-js-bundler>
 
 ## License
 
