@@ -5,8 +5,8 @@
  * RequireJS bundles map and the ones still waiting are loaded one by one. Each bundle is dropped once, so each
  * module is retried at most once, and modules that are already defined (or have their definition) are left alone.
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-js-bundler
  */

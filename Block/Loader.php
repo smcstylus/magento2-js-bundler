@@ -11,8 +11,8 @@
  * The template prints the preload/prefetch hints. Nothing at all is emitted unless the module and at least one page
  * type are enabled and the common bundle of this theme/locale is built for the deployed version with the recorded size.
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-js-bundler
  */
